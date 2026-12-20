@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+app.log
+tunnel_url.txt
+tunnel_debug.log
+
+# runtime state (generated on the host, never commit)
+accounts.json
+devices.json
+token_cache.json
+glory.json
+launch_history.json
+clan_history.json
+users.json
+coupons.json
+notices.json
+api_keys.json
+bio_prefix.json
+guild_queue.json
+guild_concurrent.json
+web_auth.json
+group_timers.json
+teams/
+
+# runtime lock files
+*.lock

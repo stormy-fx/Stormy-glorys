@@ -1,0 +1,22 @@
+# STORMY FX web panel dependencies
+# Install: pip install -r requirements.txt
+# Android/Termux: pkg install -y python clang  (needed to build pycryptodome)
+
+# Core web + networking
+aiohttp>=3.9.0
+httpx>=0.25.0
+requests>=2.31.0
+urllib3>=2.0.0
+
+# Crypto + protobuf
+pycryptodome>=3.20.0
+protobuf>=7.35.1,<8
+protobuf-decoder>=0.2.0
+
+# Utilities
+colorama>=0.4.6
+google-play-scraper>=1.2.4
+
+# Optional extras (NOT installed automatically):
+#   uvloop  - faster event loop on Linux/macOS servers; does not build on Android/Termux
+#   PySocks - only needed for socks5:// guest-generation proxies
