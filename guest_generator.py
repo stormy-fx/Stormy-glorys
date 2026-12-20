@@ -1077,22 +1077,10 @@ class AccountGenerator:
 
         lang = Config.REGION_LANG.get(region.upper(), "en")
         proxies = load_guest_gen_proxies()
-        base_routes: List[Any] = [session] if session is not None else ([None] + proxies)
-        if len(base_routes) == 1 and session is None:
-            # No proxies configured: retry the direct IP with a short backoff.
-            routes = [None, "__RETRY_DELAY__", None, "__RETRY_DELAY__"]
-        else:
-            # Personal IP first, then every proxy. If everything fails, the
-            # whole cycle starts again from the personal IP.
-            try:
-                rounds = max(1, min(10, int(os.environ.get("GUEST_GEN_ROUNDS", "2") or 2)))
-            except Exception:
-                rounds = 2
-            routes = []
-            for rnd in range(rounds):
-                routes.extend(base_routes)
-                if rnd < rounds - 1:
-                    routes.append("__RETRY_DELAY__")
+        routes: List[Any] = [session] if session is not None else ([None] + proxies)
+        # If no proxy routes exist on this server (e.g. Railway without env var), allow 1 short-backoff retry on VPS direct IP
+        if len(routes) == 1 and session is None:
+            routes = [None, "__RETRY_DELAY__"]
         last_reason = ""
 
         def _fail(msg: str):
